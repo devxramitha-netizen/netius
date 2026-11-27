@@ -29,6 +29,13 @@ jobs:
         uses: actions/checkout@v7
       - name: Print Python version
         run: python --version
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'extra.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
       - name: Install runtime dependencies
         run: |
           pip install -r requirements.txt
@@ -67,6 +74,13 @@ jobs:
         uses: actions/checkout@v7
       - name: Print PyPy version
         run: pypy --version
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'extra.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
       - name: Install runtime dependencies
         run: |
           pip install -r requirements.txt
@@ -99,6 +113,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Print Python version
         run: python --version
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'extra.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
       - name: Install runtime dependencies
         run: |
           pip install -r requirements.txt
@@ -125,6 +146,13 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Print Python version
         run: python --version
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'extra.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
       - name: Install runtime dependencies
         run: |
           pip install -r requirements.txt
@@ -152,6 +180,13 @@ jobs:
           python-version: "3.14"
       - name: Print Python version
         run: python --version
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt', 'extra.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
       - name: Install runtime dependencies
         run: |
           pip install -r requirements.txt
